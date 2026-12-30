@@ -31,6 +31,9 @@ when the game closes, selectable encoder.
 ## Gotchas
 - `AcquireSync` in windows-rs returns Ok on a timeout: use `encoder::acquire`.
 - A viewer page on a local signalling server needs `&wss2=`, not `&wss=`.
+- Microsoft's CPU encoder fails on a flush before streaming begins, and never names the colours in its stream
+  (the media type's colour attributes change nothing). Chrome still shows them right (checked with the VDO.Ninja
+  page); ffplay does not.
 
 ## Rules
 - Host callbacks run inside `catch_unwind` (release uses `panic = "unwind"`).
