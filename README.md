@@ -3,7 +3,7 @@
 A [Hachimi Edge](https://github.com/kairusds/Hachimi-Edge) plugin for Umamusume: Pretty Derby (Global, Steam)
 that streams the game straight to [VDO.Ninja](https://vdo.ninja). No OBS, no browser window on your side.
 
-**Status:** first build. Not tried in the game yet.
+**Status:** streams from the game (first tried 30 Dec 2026, AMD Radeon 860M). The menu buttons and an NVIDIA encoder are not tried yet.
 
 ## Install
 1. Close the game.

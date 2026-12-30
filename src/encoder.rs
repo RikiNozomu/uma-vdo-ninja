@@ -537,6 +537,11 @@ impl Encoder {
             t.SetUINT64(&MF_MT_FRAME_RATE, pair(f.fps, 1))?;
             t.SetUINT64(&MF_MT_PIXEL_ASPECT_RATIO, pair(1, 1))?;
             t.SetUINT32(&MF_MT_INTERLACE_MODE, MFVideoInterlace_Progressive.0 as u32)?;
+            // Without these the CPU encoder leaves the colours unnamed and some players guess wrong.
+            t.SetUINT32(&MF_MT_VIDEO_PRIMARIES, MFVideoPrimaries_BT709.0 as u32)?;
+            t.SetUINT32(&MF_MT_TRANSFER_FUNCTION, MFVideoTransFunc_709.0 as u32)?;
+            t.SetUINT32(&MF_MT_YUV_MATRIX, MFVideoTransferMatrix_BT709.0 as u32)?;
+            t.SetUINT32(&MF_MT_VIDEO_NOMINAL_RANGE, MFNominalRange_16_235.0 as u32)?;
             Ok(t)
         };
         let output = media_type(&MFVideoFormat_H264)
