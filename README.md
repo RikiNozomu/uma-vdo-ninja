@@ -8,7 +8,7 @@ that streams the game straight to [VDO.Ninja](https://vdo.ninja). No OBS, no bro
 ## Install
 1. Close the game.
 2. Put `uma_vdo_ninja.dll` in the game's `hachimi` folder.
-3. Add `"uma_vdo_ninja.dll"` to `load_libraries` under `windows` in `hachimi\config.json`.
+3. Add it to `load_libraries` in `hachimi\config.json`, keeping the plugins already listed: `"hachimi\\uma_vdo_ninja.dll"`.
 
 Plugins that draw their own overlay appear in the stream only if they come **before** this one in that list.
 Hachimi's own menu is never in the stream.
