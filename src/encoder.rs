@@ -553,7 +553,7 @@ impl Encoder {
     }
 
     unsafe fn begin(&mut self) -> Result<(), String> {
-        for message in [MFT_MESSAGE_COMMAND_FLUSH, MFT_MESSAGE_NOTIFY_BEGIN_STREAMING, MFT_MESSAGE_NOTIFY_START_OF_STREAM] {
+        for message in [MFT_MESSAGE_NOTIFY_BEGIN_STREAMING, MFT_MESSAGE_NOTIFY_START_OF_STREAM] {
             self.transform.ProcessMessage(message, 0).map_err(|e| format!("start: {e}"))?;
         }
         self.read_header();
