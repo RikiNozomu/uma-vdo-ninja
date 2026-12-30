@@ -3,11 +3,11 @@
 A [Hachimi Edge](https://github.com/kairusds/Hachimi-Edge) plugin for Umamusume: Pretty Derby (Global, Steam)
 that streams the game straight to [VDO.Ninja](https://vdo.ninja). No OBS, no browser window on your side.
 
-**Status:** streams from the game (first tried 30 Dec 2026, AMD Radeon 860M). The menu buttons and an NVIDIA encoder are not tried yet.
+**Status:** works in the game (30 Dec 2026, AMD Radeon 860M). NVIDIA and Intel encoders are not tried yet.
 
 ## Install
 1. Close the game.
-2. Put `uma_vdo_ninja.dll` in the game's `hachimi` folder.
+2. Download `uma_vdo_ninja.dll` from the [latest release](https://github.com/RikiNozomu/uma-vdo-ninja/releases/latest) and put it in the game's `hachimi` folder.
 3. Add it to `load_libraries` in `hachimi\config.json`, keeping the plugins already listed: `"hachimi\\uma_vdo_ninja.dll"`.
 
 Plugins that draw their own overlay appear in the stream only if they come **before** this one in that list.
@@ -41,3 +41,7 @@ The picture is only encoded while someone watches; every viewer costs upload ban
 ## Build
 `cargo build --release` on Windows (MSVC) gives `target\release\uma_vdo_ninja.dll`.
 On Linux with mingw-w64: `cargo build --release --target x86_64-pc-windows-gnu`.
+
+## Third-party code
+VDO.Ninja's Rust SDK ([source](https://github.com/steveseguin/ninjasdk/tree/c0f326583b96de8278f8ce0d60f2898af7945cd8),
+MPL-2.0, unchanged), webrtc-rs (MIT / Apache-2.0) and libopus (BSD) are built into the DLL.
